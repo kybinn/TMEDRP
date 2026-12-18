@@ -61,6 +61,10 @@ python main.py
 Please ensure your gene expression data and drug response datasets are formatted properly before running the scripts. 
 - **Google Drive / Direct Download**: [TMEDRPdata.zip](https://drive.google.com/file/d/18QEVwjuekks-_2JvsqXBrBzhOD68JPY5/view?usp=sharing)
 
+### Correction to Hyperparameter Reporting
+
+A typographical error was identified in the hyperparameter description of the published paper. The effective coefficient of the CORAL loss, **$\lambda_3$**, should be **5 rather than 10**, as reported in the manuscript. Specifically, `lam1` is set to `0.5` in `train_params.json`, and the CORAL loss is further multiplied by `10` in `finetuning.py`, resulting in an effective coefficient of **$10 \times 0.5 = 5$**.  **This correction does not affect the original experimental results or conclusions**. 
+
 ## Notes on Supplementary Material Updates
 The TCGA clinical response annotations used in TMEDRP were inherited from the TransDRP benchmark, and the initial dataset statistics were carried over from the corresponding data summary.
 During subsequent research, we revisited the underlying clinical response records and identified discrepancies in the previously reported sensitivity rates. We therefore recalculated the positive sample proportions directly from the clinical annotations and updated Table S1 accordingly.
